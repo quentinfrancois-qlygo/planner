@@ -1,0 +1,105 @@
+/* ============================================================
+   THÈMES : chaque thème = un jeu de variables + quelques touches
+   de forme. Pour en ajouter un : copier un bloc, changer les
+   valeurs, puis le déclarer dans js/themes.js.
+   --c1 à --c4 : couleurs des graphiques (testées daltonisme).
+   ============================================================ */
+
+/* Orbite : cockpit de station spatiale, pétrole profond et glace */
+:root, [data-lp="orbite"] {
+  color-scheme: dark;
+  --bg: #0b1b21; --panel: #12282f; --panel2: #1a353d; --side: #091519;
+  --ink: #e9f6f6; --ink2: #9dbcc0; --line: #274852;
+  --acc: #7fe3ea; --on-acc: #06222a;
+  --c1: #1fa8b8; --c2: #c39422; --c3: #4f8df0; --c4: #e8694a;
+  --good: #4cc38a; --warn: #f0b429; --bad: #ff7d6b;
+  --track: #24434c;
+  --r: 14px; --r2: 10px; --r3: 999px;
+  --fd: "Sora", "Avenir Next", sans-serif; --fb: "Sora", "Avenir Next", system-ui, sans-serif;
+  --dw: 600; --shadow: none; --pborder: 1px solid var(--line);
+}
+
+/* Chrome : instrument de précision, aluminium et orange */
+[data-lp="chrome"] {
+  color-scheme: light;
+  --bg: #e3e5e8; --panel: #f7f8f9; --panel2: #eceef0; --side: #d6d9dd;
+  --ink: #0e0f12; --ink2: #555b64; --line: #c6cad0;
+  --acc: #d63f00; --on-acc: #ffffff;
+  --c1: #f04a00; --c2: #2b6cb0; --c3: #2f8f6b; --c4: #8a4fbf;
+  --good: #1d7a4f; --warn: #9a6200; --bad: #c1271b;
+  --track: #d5d8dc;
+  --r: 6px; --r2: 4px; --r3: 4px;
+  --fd: "Geist", "Helvetica Neue", sans-serif; --fb: "Geist", "Helvetica Neue", system-ui, sans-serif;
+  --dw: 500; --shadow: 0 1px 0 #ffffff inset, 0 1px 2px rgba(20, 24, 30, .16); --pborder: 1px solid #cfd3d8;
+}
+
+/* Hologramme : verre nacré, reflets irisés */
+[data-lp="holo"] {
+  color-scheme: light;
+  --bg: #efeaf9; --panel: rgba(255, 255, 255, .72); --panel2: rgba(255, 255, 255, .85); --side: rgba(255, 255, 255, .55);
+  --ink: #1a1433; --ink2: #5b5478; --line: rgba(110, 90, 170, .22);
+  --acc: #5a3dff; --on-acc: #ffffff;
+  --c1: #5a3dff; --c2: #0a7fa0; --c3: #c26a00; --c4: #d6388f;
+  --good: #0c7a55; --warn: #945300; --bad: #c0265a;
+  --track: rgba(110, 90, 170, .18);
+  --r: 26px; --r2: 16px; --r3: 999px;
+  --fd: "Unbounded", "Avenir Next", sans-serif; --fb: "Outfit", "Avenir Next", system-ui, sans-serif;
+  --dw: 500; --shadow: 0 1px 0 rgba(255, 255, 255, .9) inset, 0 12px 30px -18px rgba(70, 40, 160, .45); --pborder: 1px solid rgba(255, 255, 255, .85);
+}
+[data-lp="holo"] body {
+  background:
+    radial-gradient(60vw 50vw at 90% -10%, #bff0ff 0, transparent 70%),
+    radial-gradient(55vw 50vw at -10% 30%, #ffd3ec 0, transparent 70%),
+    radial-gradient(60vw 60vw at 70% 100%, #d9ccff 0, transparent 70%), var(--bg);
+  background-attachment: fixed;
+}
+
+/* Mars : colonie au crépuscule, rouille et coucher de soleil bleu */
+[data-lp="mars"] {
+  color-scheme: dark;
+  --bg: #26100b; --panel: #3a1710; --panel2: #4b2016; --side: #1c0b07;
+  --ink: #ffeadb; --ink2: #d3a48f; --line: #5d2d20;
+  --acc: #ffb877; --on-acc: #2b0f07;
+  --c1: #d9822b; --c2: #3f97d0; --c3: #e0563a; --c4: #9b7be0;
+  --good: #8fc46a; --warn: #ffc857; --bad: #ff8a75;
+  --track: #5a2a1e;
+  --r: 3px; --r2: 2px; --r3: 2px;
+  --fd: "Big Shoulders Display", "Arial Narrow", sans-serif; --fb: "Barlow", "Helvetica Neue", system-ui, sans-serif;
+  --dw: 700; --shadow: none; --pborder: 0 solid transparent;
+}
+[data-lp="mars"] h1, [data-lp="mars"] h2, [data-lp="mars"] .big { letter-spacing: .01em; }
+[data-lp="mars"] h1 { font-size: clamp(38px, 5.4vw, 60px); }
+[data-lp="mars"] h2 { font-size: 24px; }
+
+/* Biosphère : solarpunk, formes organiques et lumière du matin */
+[data-lp="bio"] {
+  color-scheme: light;
+  --bg: #e6f1d8; --panel: #fbfdf5; --panel2: #eef6e2; --side: #d6e8c2;
+  --ink: #11301f; --ink2: #4b6a56; --line: #cbdfb8;
+  --acc: #1b7a43; --on-acc: #ffffff;
+  --c1: #1f8a4c; --c2: #7a5bc9; --c3: #c97400; --c4: #2b7fc4;
+  --good: #1b7a43; --warn: #8f5a00; --bad: #b93a2b;
+  --track: #dcead0;
+  --r: 28px 28px 28px 10px; --r2: 16px; --r3: 999px;
+  --fd: "Gabarito", "Trebuchet MS", sans-serif; --fb: "Figtree", "Trebuchet MS", system-ui, sans-serif;
+  --dw: 700; --shadow: none; --pborder: 0 solid transparent;
+}
+
+/* Néo-Tokyo : cyberpunk, magenta et cyan, angles coupés */
+[data-lp="tokyo"] {
+  color-scheme: dark;
+  --bg: #130819; --panel: #1f1029; --panel2: #2d1839; --side: #0d0512;
+  --ink: #fbeeff; --ink2: #bb9fca; --line: #472757;
+  --acc: #ff4f9d; --on-acc: #22051a;
+  --c1: #e83e8c; --c2: #8a6cf0; --c3: #a8a01f; --c4: #12a0b8;
+  --good: #3fd3a0; --warn: #ffd84a; --bad: #ff8373;
+  --track: #3b2149;
+  --r: 0px; --r2: 0px; --r3: 0px;
+  --fd: "Oxanium", "Eurostile", sans-serif; --fb: "Exo 2", "Avenir Next", system-ui, sans-serif;
+  --dw: 700; --shadow: none; --pborder: 0 solid transparent;
+}
+[data-lp="tokyo"] .card, [data-lp="tokyo"] .hero, [data-lp="tokyo"] .dlg {
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+}
+[data-lp="tokyo"] .btn { clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px)); }
+[data-lp="tokyo"] .card { box-shadow: inset 0 2px 0 var(--c4); }
