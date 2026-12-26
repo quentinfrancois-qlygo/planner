@@ -7,7 +7,7 @@ window.LP = window.LP || {};
   // [identifiant d'adresse, nom, icône, page, réservé au perso]
   const NAV = [
     ['', [['tableau', 'Tableau de bord', 'layout-dashboard', () => L.Dash], ['aujourdhui', 'Aujourd’hui', 'sun', () => L.Today], ['semaine', 'Ma semaine', 'calendar-days', () => L.Week], ['taches', 'Tâches', 'list-checks', () => L.Tasks]]],
-    ['Organisation', [['routines', 'Routines', 'repeat', () => L.Routines], ['projets', 'Projets', 'folder-kanban', () => L.Projects], ['notes', 'Notes', 'notebook-pen', () => L.Notes]]],
+    ['Organisation', [['routines', 'Routines', 'repeat', () => L.Routines], ['projets', 'Projets', 'folder-kanban', () => L.Projects], ['notes', 'Notes', 'notebook-pen', () => L.Notes], ['rappels', 'Rappels', 'bell', () => L.Rappels, 1]]],
     ['Vision', [['annee', 'Ton année', 'compass', () => L.Year], ['objectifs', 'Objectifs', 'target', () => L.Goals], ['bucket-list', 'Bucket list', 'sparkles', () => L.Bucket]]],
     ['Santé', [['habitudes', 'Habitudes', 'flame', () => L.Habits, 1], ['defis', 'Défis', 'trophy', () => L.Challenges], ['sport', 'Sport', 'dumbbell', () => L.Sport, 1], ['repas', 'Repas', 'utensils', () => L.Meals], ['sommeil', 'Sommeil', 'moon', () => L.Sleep, 1]]],
     ['Vie', [['argent', 'Argent', 'wallet', () => L.Money], ['bibliotheque', 'Bibliothèque', 'library', () => L.Library], ['voyages', 'Voyages', 'plane', () => L.Trips], ['maison', 'Maison', 'house', () => L.Home], ['proches', 'Proches', 'users', () => L.People]]],

@@ -12,7 +12,7 @@ window.LP = window.LP || {};
     dlg: null, toast: null, menu: false,
     base: { moi: empty(), duo: empty() }, members: {}, v: 0,
   };
-  const PREFS0 = { theme: 'orbite', nick: '', sleep: 8, sport: 150, books: 12, mix: true, onboarded: false,
+  const PREFS0 = { theme: 'orbite', nick: '', sleep: 8, sport: 150, books: 12, mix: true, onboarded: false, rem: { duo: true, bilan: '' },
     kpis: [{ id: 'sommeil7', st: 'barres' }, { id: 'habitudes', st: 'anneau' }, { id: 'routines', st: 'jauge' }, { id: 'taches', st: 'segments' }, { id: 'sport', st: 'barres' }, { id: 'reste', st: 'chiffre' }, { id: 'score', st: 'courbe' }, { id: 'objectifs', st: 'jauge' }],
     kpisDuo: [{ id: 'routines', st: 'anneau' }, { id: 'taches', st: 'segments' }, { id: 'reste', st: 'chiffre' }, { id: 'objectifs', st: 'jauge' }] };
 
@@ -95,7 +95,7 @@ window.LP = window.LP || {};
   async function ouvrir(uid) {
     S.uid = null; S.phase = 'load'; S.slow = false; patience(); bump(); if (enCours) await enCours;
     // On repart de zéro : rien de la personne connectée juste avant ne doit rester à l'écran ni en mémoire.
-    clearTimeout(rt); clearTimeout(minuteur); file = []; echecs = 0; S.base = { moi: empty(), duo: empty() }; Object.assign(S, { t: null, duo: null, members: {}, invite: null, horsLigne: false, muette: false, space: 'moi', dlg: null, wz: null }); S.uid = uid;
+    clearTimeout(rt); clearTimeout(minuteur); file = []; echecs = 0; S.base = { moi: empty(), duo: empty() }; Object.assign(S, { t: null, duo: null, members: {}, invite: null, horsLigne: false, muette: false, space: 'moi', dlg: null, wz: null, rap: null, rapVu: false }); S.uid = uid;
     seul = verrous.has(uid) || !navigator.locks || await new Promise((ok) => { navigator.locks.request('lp-' + uid, { ifAvailable: true }, (v) => { ok(!!v); return v ? new Promise(() => {}) : null; }).catch(() => ok(true)); }); if (seul) verrous.add(uid);
     const [c, f] = await Promise.all([coffre.lire('copie:' + uid), seul ? coffre.lire('file:' + uid) : null]);
     if (Array.isArray(f)) file = f.concat(file);
@@ -113,6 +113,7 @@ window.LP = window.LP || {};
     if (!S.uid) return;
     try {
       await envoyer(); await recevoir(); echecs = 0;
+      if (S.phase === 'ok' && !S.rapVu) { S.rapVu = true; LP.rappels.ouverture().catch(() => { S.rapVu = false; }); } // une fois par ouverture
       if (S.horsLigne) { S.horsLigne = S.muette = false; bump(); }
       const nick = prefs().nick; if (prefs().onboarded && nick && S.members[S.uid]?.nick !== nick) { await LP.rpc('prenom', { n: nick }); S.members[S.uid] = { nick }; bump(); }
     } catch (e) {

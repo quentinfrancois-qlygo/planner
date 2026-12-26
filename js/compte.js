@@ -76,11 +76,11 @@ window.LP = window.LP || {};
   const separer = essai(async () => { if (!(await L.toutEnvoyer())) return RESEAU; S.jePars = true; await L.rpc('separer'); await L.cycle(); await L.cycle(); });
 
   // --- Sortie : la copie de l'appareil est effacée, rien ne reste sur un ordinateur partagé.
-  async function vider() { await L.oublierAppareil(); await sb.auth.signOut({ scope: 'local' }).catch(() => {}); localStorage.removeItem('lp-session'); location.hash = ''; location.reload(); }
-  const sortir = essai(async () => { if (!(await L.toutEnvoyer())) return 'Des changements ne sont pas encore enregistrés en ligne. Retrouve du réseau avant de te déconnecter.'; S.sortie = true; await vider(); });
+  async function vider(serveur) { await L.rappels.oublier(serveur); await L.oublierAppareil(); await sb.auth.signOut({ scope: 'local' }).catch(() => {}); localStorage.removeItem('lp-session'); location.hash = ''; location.reload(); }
+  const sortir = essai(async () => { if (!(await L.toutEnvoyer())) return 'Des changements ne sont pas encore enregistrés en ligne. Retrouve du réseau avant de te déconnecter.'; S.sortie = true; await vider(true); });
   const supprimer = essai(async (mdp) => { const b = await badge(S.compte.email, mdp); S.sortie = true; try { await serveur({ action: 'supprimer' }, b.session.access_token); } catch (e) { S.sortie = false; throw e; } await vider(); });
   // Le compte n'existe plus côté serveur (supprimé depuis un autre appareil).
   function fermeParServeur() { S.sortie = true; vider(); }
 
-  L.compte = { demarrer, connecter, creer, oubli, secoursNote, changerMdp, nouveauSecours, inviter, annuler, rejoindre, separer, sortir, supprimer, fermeParServeur, texteInvitation, parGmail, parMessagerie, partager, enLigne, tirets };
+  L.compte = { dire, demarrer, connecter, creer, oubli, secoursNote, changerMdp, nouveauSecours, inviter, annuler, rejoindre, separer, sortir, supprimer, fermeParServeur, texteInvitation, parGmail, parMessagerie, partager, enLigne, tirets };
 })();
