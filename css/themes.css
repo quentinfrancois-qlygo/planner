@@ -103,3 +103,26 @@
 }
 [data-lp="tokyo"] .btn { clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px)); }
 [data-lp="tokyo"] .card { box-shadow: inset 0 2px 0 var(--c4); }
+
+/* Forêt de miel : miel, rouge et lisière de forêt. Alvéoles discrètes en fond. */
+[data-lp="miel"] {
+  color-scheme: light;
+  --bg: #fbedc8; --panel: #fffaf0; --panel2: #fcf0d3; --side: #f6dc9a;
+  --ink: #3b2212; --ink2: #6b4c30; --line: #ecd5a1;
+  --acc: #b92d1c; --on-acc: #ffffff;
+  --c1: #c97a00; --c2: #2374b8; --c3: #c2331f; --c4: #6b5bbd;
+  --good: #3f6f1f; --warn: #8a5500; --bad: #8a1650;
+  --track: #f2e0b5;
+  --r: 26px; --r2: 16px; --r3: 999px;
+  --fd: "Baloo 2", "Trebuchet MS", sans-serif; --fb: "Nunito", "Trebuchet MS", system-ui, sans-serif;
+  --dw: 700; --shadow: 0 3px 0 #edd090; --pborder: 1px solid #f0dba9;
+}
+[data-lp="miel"] body { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='144'%3E%3Cpath d='M0 72V24L42 0l42 24v48L42 96zM42 96v48' fill='none' stroke='%23c97a00' stroke-opacity='.11' stroke-width='2'/%3E%3C/svg%3E") var(--bg); }
+.scene .tel { display: none; } @media (max-width: 760px) { .hero .scene .tel { display: inline; } .hero .scene .ord { display: none; } }
+/* Vignette des réglages : l'ourson passe entre les anneaux et les barres. */
+@media (max-width: 760px), (min-width: 1501px) { .tv .scene .ord { transform: translateX(350px); } }
+/* L'ami de la page (js/amis.js) : à côté du titre, posé au-dessus de la première carte. */
+.ami { flex: none; width: 104px; height: 113px; margin: -10px 0 -8px; overflow: visible; } .head:has(.ami) > div:first-child { flex-basis: 170px; align-self: center; }
+@media (max-width: 760px) { .ami { width: 88px; height: 95px; margin: -6px 0 -4px; } }
+@media (prefers-reduced-motion: no-preference) { .ami { animation: ami-la .35s ease-out; transform-origin: 50% 100%; } .ami.tigre { animation: ami-bond .42s ease-in-out 4 alternate; } }
+@keyframes ami-la { from { transform: scale(.8); opacity: 0; } } @keyframes ami-bond { to { transform: translateY(-9px); } }

@@ -1,5 +1,5 @@
 // Ouverture sans réseau : le réseau d'abord (toujours la dernière version), la copie locale sinon.
-const COPIE = 'life-planner-5';
+const COPIE = 'life-planner-6';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x !== COPIE).map((x) => caches.delete(x)))).then(() => clients.claim())));
 self.addEventListener('fetch', (e) => {

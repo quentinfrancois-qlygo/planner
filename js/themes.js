@@ -20,6 +20,10 @@ window.LP = window.LP || {};
     { id: 'tokyo', name: 'Néo-Tokyo', mood: 'Sombre et électrique',
       desc: 'Cyberpunk : magenta, cyan, angles coupés et ville de nuit.',
       fonts: 'Oxanium:wght@500;600;700&family=Exo+2:wght@400;500;600;700' },
+    // « repli » : thème enregistré à côté pour les anciens programmes PC, qui ne connaissent pas celui-ci.
+    { id: 'miel', name: 'Forêt de miel', mood: 'Clair et tout doux', repli: 'bio',
+      desc: 'Un ours et son pot de miel, un tigre bondissant, un âne mélancolique, un petit cochon et un lapin : un ami différent selon la page.',
+      fonts: 'Baloo+2:wght@500;600;700&family=Nunito:wght@400;500;600;700' },
   ];
 
   // Générateur pseudo-aléatoire fixe : le décor est toujours dessiné pareil.
@@ -75,6 +79,26 @@ window.LP = window.LP || {};
     },
   };
 
+  // Forêt de miel : dessins originaux. Deux compositions : « ord » à gauche du score sur grand écran, « tel » à droite du texte sur téléphone.
+  SCENES.miel = () => {
+    const r = rnd(11); let coule = 'M0 0H1200V9', bois = '', x = 1200;
+    while (x > 0) { const l = 26 + r() * 22, h = x > 1075 || (x > 300 && x < 520) ? 20 + r() * 20 : 11 + r() * 7, m = x - l / 2; coule += `C${(x - l * .22).toFixed(0)} 9 ${(m + l * .24).toFixed(0)} ${h.toFixed(0)} ${m.toFixed(0)} ${h.toFixed(0)}S${(x - l * .78).toFixed(0)} 9 ${(x - l).toFixed(0)} 9`; x -= l + 6 + r() * 14; coule += `H${x.toFixed(0)}`; }
+    for (let i = 0; i < 29; i++) { const a = 286 + i * 33 + r() * 16, b = 288 + r() * 26, t = 24 + r() * 16; bois += `<path d="M${(a - 3).toFixed(0)} ${b.toFixed(0)}h6v70h-6z" fill="#b98d57"/><ellipse cx="${a.toFixed(0)}" cy="${b.toFixed(0)}" rx="${t.toFixed(0)}" ry="${(t * 1.25).toFixed(0)}" fill="${['#c3d08a', '#d3d78f', '#e2cd7c'][i % 3]}"/>`; }
+    const abeille = (ax, ay, s, sens = 1) => `<g transform="translate(${ax} ${ay}) scale(${s * sens} ${s}) rotate(-12)"><ellipse cx="-3" cy="-11" rx="6" ry="10" fill="#fff" opacity=".9" transform="rotate(-24 -3 -11)"/><ellipse cx="5" cy="-11" rx="6" ry="10" fill="#fff" opacity=".9" transform="rotate(18 5 -11)"/><ellipse rx="14" ry="9.5" fill="#f7b92c"/><path d="M-5-8.9a14 9.5 0 0 0 0 17.8M1-9.5v19" fill="none" stroke="#3b2212" stroke-width="3.6"/><circle cx="9" cy="-2" r="1.7" fill="#3b2212"/><path d="M-14 0l-5 1" stroke="#3b2212" stroke-width="2.4" stroke-linecap="round"/></g>`;
+    // Ourson de dos, assis : repère centré sous lui, ballon à la hauteur « h ».
+    const ours = (ax, ay, s, sens, h) => `<g transform="translate(${ax} ${ay}) scale(${s * sens} ${s})"><path d="M-32-74C-46-124-58-${h - 50}-53-${h - 40}" fill="none" stroke="#7a4a27" stroke-width="2"/><path d="M-53-${h - 32}l-6 11h12z" fill="#a32416"/><ellipse cx="-53" cy="-${h}" rx="28" ry="34" fill="#cf3a26"/><ellipse cx="-63" cy="-${h + 13}" rx="6" ry="10" fill="#fff" opacity=".45" transform="rotate(24 -63 -${h + 13})"/>
+      <g fill="#8f5730"><ellipse cx="-30" cy="-10" rx="19" ry="12"/><ellipse cx="30" cy="-10" rx="19" ry="12"/></g><ellipse cy="-40" rx="35" ry="38" fill="#a96b3c"/><path d="M-27-56c-12-4-12-14-6-22" fill="none" stroke="#a96b3c" stroke-width="13" stroke-linecap="round"/><path d="M28-56c12 4 18 14 20 24" fill="none" stroke="#9c6034" stroke-width="13" stroke-linecap="round"/>
+      <g fill="#a96b3c"><circle cx="-21" cy="-118" r="11"/><circle cx="21" cy="-118" r="11"/></g><g fill="#8f5730"><circle cx="-21" cy="-118" r="5.5"/><circle cx="21" cy="-118" r="5.5"/></g><circle cy="-98" r="28" fill="#b37444"/><path d="M-25-77c14 11 36 11 50 0l3 9c-16 12-40 12-56 0z" fill="#cf3a26"/><path d="M18-68l12 24-13 2-8-22z" fill="#b32d1b"/><circle cy="-13" r="8" fill="#c58a5a"/></g>`;
+    const pot = (ax, ay, s) => `<g transform="translate(${ax} ${ay}) scale(${s})"><path d="M-47-68c-18 26-14 62 12 68h70c26-6 30-42 12-68z" fill="url(#wC)"/><rect x="-55" y="-84" width="110" height="19" rx="9.5" fill="#d98549"/><path d="M-49-80c0-20 98-20 98 0v8c0 8-10 8-10 0 0-5-8-5-8 1v26c0 9-13 9-13 0v-17c0-6-9-6-9 0v7c0 8-11 8-11 0v-12c0-6-9-6-9 0v34c0 9-13 9-13 0v-32c0-7-9-7-9-1 0 7-16 7-16-3z" fill="#f7b32b"/><path d="M-35-85c14-7 40-9 58-5" fill="none" stroke="#ffe19a" stroke-width="4" stroke-linecap="round"/><path d="M0-5c-14-8-17-15-12-20 4-4 10-2 12 3 2-5 8-7 12-3 5 5 2 12-12 20z" fill="#fff1cf"/></g>`;
+    const vol = (d) => `<path d="${d}" fill="none" stroke="#a86a1c" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="1 8" opacity=".7"/>`;
+    return `<defs><linearGradient id="wA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7a6"/><stop offset="1" stop-color="#fff8e2"/></linearGradient><linearGradient id="wB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3a81c"/><stop offset="1" stop-color="#ffc94a"/></linearGradient><linearGradient id="wC" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c8703a"/><stop offset="1" stop-color="#a4532a"/></linearGradient></defs>
+      <rect width="1200" height="420" fill="url(#wA)"/><circle cx="410" cy="166" r="62" fill="#ffd873" opacity=".7"/>${bois}
+      <path d="M0 356c200-44 380-34 560-14s360-40 640-8v86H0z" fill="#a7c069"/><path d="M0 392c240-34 460-20 660-24s340-22 540 2v50H0z" fill="#7f9f45"/><path d="${coule}V0z" fill="url(#wB)"/>
+      <g class="ord">${vol('M404 152c-4-22 22-26 20-12s-22 2-2-14')}${vol('M414 246c8-18 28-10 18 0s-24-6-2-16')}${ours(410, 388, .86, 1, 250)}${pot(326, 394, .8)}${abeille(438, 118, .9)}${abeille(446, 224, .7)}</g>
+      <g class="tel">${pot(1094, 196, .56)}${ours(1142, 210, .74, -1, 206)}${abeille(1096, 27, .62)}${abeille(1106, 104, .5, -1)}</g>
+      <g fill="#fff" opacity=".9"><circle cx="250" cy="402" r="4"/><circle cx="500" cy="400" r="4"/><circle cx="762" cy="402" r="3.4"/><circle cx="1090" cy="408" r="4"/></g><g fill="#cf3a26"><circle cx="232" cy="408" r="3.6"/><circle cx="518" cy="406" r="3.6"/><circle cx="1130" cy="410" r="3.6"/></g>`;
+  };
+
   // « Cœur » dessiné derrière le score, au centre des anneaux (repère 0,0 = centre, rayon ≈ 44).
   const CORES = {
     orbite: () => `<circle r="42" fill="#123a45"/><path d="M-42 0a42 42 0 0 0 84 0c-28 16-56 16-84 0z" fill="#0d2a33"/>`,
@@ -83,6 +107,7 @@ window.LP = window.LP || {};
     mars: () => `<circle r="42" fill="#26100b"/><path d="M-41 10c20-10 30 4 46 0s22-10 36-6a42 42 0 0 1-82 6z" fill="#5f2417"/>`,
     bio: () => `<circle r="42" fill="#fbfdf5"/><path d="M-39 16c22-8 52-8 78 0a42 42 0 0 1-78 0z" fill="#a9d58b"/>`,
     tokyo: () => `<path d="M-30-42H42V30L30 42H-42V-30z" fill="#130819" stroke="#12a0b8"/>`,
+    miel: () => `<circle r="42" fill="#fff6dc"/><path d="M-42 0a42 42 0 0 1 84 0c-4 0-5 6-9 6s-5-9-10-9-5 14-11 14-5-15-11-15-5 8-10 8-6-12-11-12-5 18-11 18-5-10-11-10z" fill="#ffd270"/>`,
   };
 
   function loadFonts(id) {
@@ -95,5 +120,8 @@ window.LP = window.LP || {};
     loadFonts(id); document.documentElement.dataset.lp = id;
     try { localStorage.setItem('lp-theme', id); } catch (e) { /* stockage local indisponible : sans gravité */ }
   }
-  Object.assign(LP, { THEMES, SCENES, CORES, applyTheme, loadFonts });
+  // Enregistrer et relire le choix : « deco » porte le nouveau thème, « theme » celui que les anciens programmes sauront afficher.
+  const rangerTheme = (id) => { const t = THEMES.find((x) => x.id === id); return t?.repli ? { theme: t.repli, deco: id } : { theme: id, deco: '' }; };
+  const lireTheme = (p) => (THEMES.find((t) => t.repli && t.id === p.deco && t.repli === p.theme) || THEMES.find((t) => t.id === p.theme) || THEMES[0]).id;
+  Object.assign(LP, { rangerTheme, lireTheme, THEMES, SCENES, CORES, applyTheme, loadFonts });
 })();

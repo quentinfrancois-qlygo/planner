@@ -12,7 +12,7 @@ window.LP = window.LP || {};
     dlg: null, toast: null, menu: false,
     base: { moi: empty(), duo: empty() }, members: {}, v: 0,
   };
-  const PREFS0 = { theme: 'orbite', nick: '', sleep: 8, sport: 150, books: 12, mix: true, onboarded: false, rem: { duo: true, bilan: '' },
+  const PREFS0 = { theme: 'orbite', deco: '', nick: '', sleep: 8, sport: 150, books: 12, mix: true, onboarded: false, rem: { duo: true, bilan: '' },
     kpis: [{ id: 'sommeil7', st: 'barres' }, { id: 'habitudes', st: 'anneau' }, { id: 'routines', st: 'jauge' }, { id: 'taches', st: 'segments' }, { id: 'sport', st: 'barres' }, { id: 'reste', st: 'chiffre' }, { id: 'score', st: 'courbe' }, { id: 'objectifs', st: 'jauge' }],
     kpisDuo: [{ id: 'routines', st: 'anneau' }, { id: 'taches', st: 'segments' }, { id: 'reste', st: 'chiffre' }, { id: 'objectifs', st: 'jauge' }] };
 
@@ -41,7 +41,7 @@ window.LP = window.LP || {};
   const list = (space, kind) => cached(`list|${space}|${kind}`, () => Object.values(view(space, kind === 'tx' ? 'tx' : 'items')).filter((x) => kind === 'tx' || x.k === kind));
   const find = (space, id, col = 'items') => view(space, col)[id];
   const logs = (space) => view(space, 'log');
-  const prefs = () => cached('prefs', () => { const { id: _, ...x } = (S.demo ? S.demoPrefs : view('moi', 'prefs').prefs) || {}; return merge(PREFS0, x); });
+  const prefs = () => cached('prefs', () => { const { id: _, ...x } = (S.demo ? S.demoPrefs : view('moi', 'prefs').prefs) || {}, p = merge(PREFS0, x); return { ...p, theme: LP.lireTheme(p) }; });
   const clean = (o) => JSON.parse(JSON.stringify(o, (k, v) => (v === undefined ? null : v)));
 
   // --- Copie sur l'appareil (IndexedDB). Si le navigateur la refuse, tout marche quand même, mais seulement en ligne.
@@ -76,7 +76,7 @@ window.LP = window.LP || {};
   const putDoc = (space, kind, id, data) => write(space, 'items', id, 'patch', { k: kind, ...data });
   const patchLog = (space, key, data) => write(space, 'log', key, 'patch', { d: key.includes('W') ? weekStart(key) : key.length === 7 ? key + '-01' : key, ...data });
   const weekStart = (k) => { const [y, w] = k.split('-W').map(Number); return LP.addDays(LP.monday(`${y}-01-04`), (w - 1) * 7); };
-  const setPrefs = (data) => { if (data.theme) LP.applyTheme(data.theme); return write('moi', 'prefs', 'prefs', 'patch', data); };
+  const setPrefs = (data) => { if (data.theme) { LP.applyTheme(data.theme); data = { ...data, ...LP.rangerTheme(data.theme) }; } return write('moi', 'prefs', 'prefs', 'patch', data); };
   function remove(space, kind, id) {
     const col = colOf(kind), old = find(space, id, col); if (!old) return;
     write(space, col, id, 'del');
@@ -114,6 +114,7 @@ window.LP = window.LP || {};
     try {
       await envoyer(); await recevoir(); echecs = 0;
       if (S.phase === 'ok' && !S.rapVu) { S.rapVu = true; LP.rappels.ouverture().catch(() => { S.rapVu = false; }); } // une fois par ouverture
+      if (prefs().onboarded && prefs().theme !== document.documentElement.dataset.lp) LP.applyTheme(prefs().theme); // thème changé sur un autre appareil
       if (S.horsLigne) { S.horsLigne = S.muette = false; bump(); }
       const nick = prefs().nick; if (prefs().onboarded && nick && S.members[S.uid]?.nick !== nick) { await LP.rpc('prenom', { n: nick }); S.members[S.uid] = { nick }; bump(); }
     } catch (e) {
