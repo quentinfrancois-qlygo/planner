@@ -4,5 +4,5 @@ window.LP = window.LP || {};
 LP.CONFIG = {
   url: 'https://zwyjrhpxjtzfkxfowwgj.supabase.co',
   cle: 'sb_publishable_-iefmIDGqRgJLdJF7op6YQ_jFz6aYiT',
-  site: '', // adresse du site en ligne, s'il existe un jour (téléphones)
+  site: 'https://quentinfrancois-qlygo.github.io/planner/', // version en ligne (iPhone, iPad), donnée dans les invitations
 };
